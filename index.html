@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Simulator</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>AI Interview Simulator</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="home">
+                    <i class="fas fa-home"></i> Home
+                </button>
+                <button class="nav-btn" data-section="interview">
+                    <i class="fas fa-comments"></i> Interview
+                </button>
+                <button class="nav-btn" data-section="reports">
+                    <i class="fas fa-chart-bar"></i> Reports
+                </button>
+            </nav>
+        </header>
+
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h2>Master Your Interview Skills</h2>
+                <p>Practice with AI-powered mock interviews, get instant feedback, and track your improvement over time.</p>
+                <button class="btn btn-primary btn-lg" onclick="startInterview()">
+                    <i class="fas fa-play"></i> Start Interview
+                </button>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI-Powered Questions</h3>
+                    <p>Dynamic questions based on your role and experience level</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Real-time Analysis</h3>
+                    <p>Instant feedback on confidence and answer quality</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Improvement Tips</h3>
+                    <p>Personalized suggestions to enhance your performance</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Performance Reports</h3>
+                    <p>Comprehensive reports to track your progress</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interview Section -->
+        <section id="interview" class="section">
+            <!-- Setup Screen -->
+            <div id="setup-screen" class="setup-container">
+                <h2>Configure Your Interview</h2>
+                <div class="setup-form">
+                    <div class="form-group">
+                        <label for="role-select">Interview Role</label>
+                        <select id="role-select">
+                            <option value="software-engineer">Software Engineer</option>
+                            <option value="data-scientist">Data Scientist</option>
+                            <option value="product-manager">Product Manager</option>
+                            <option value="ux-designer">UX Designer</option>
+                            <option value="marketing">Marketing Manager</option>
+                            <option value="finance">Financial Analyst</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="experience-select">Experience Level</label>
+                        <select id="experience-select">
+                            <option value="junior">Junior (0-2 years)</option>
+                            <option value="mid">Mid-Level (3-5 years)</option>
+                            <option value="senior">Senior (6+ years)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="question-count">Number of Questions</label>
+                        <select id="question-count">
+                            <option value="5">5 Questions</option>
+                            <option value="10" selected>10 Questions</option>
+                            <option value="15">15 Questions</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-lg" onclick="beginInterview()">
+                        <i class="fas fa-play"></i> Begin Interview
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interview Screen -->
+            <div id="interview-screen" class="interview-container hidden">
+                <div class="interview-header">
+                    <div class="interview-info">
+                        <span id="interview-role"></span>
+                        <span id="question-progress"></span>
+                    </div>
+                    <div class="timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">00:00</span>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-card">
+                        <h3 id="current-question"></h3>
+                    </div>
+
+                    <div class="answer-section">
+                        <textarea id="answer-input" placeholder="Type your answer here..." rows="6"></textarea>
+                        
+                        <div class="confidence-indicator">
+                            <span>Confidence Level:</span>
+                            <div class="confidence-bar">
+                                <div id="confidence-fill" class="confidence-fill"></div>
+                            </div>
+                            <span id="confidence-value">50%</span>
+                        </div>
+                    </div>
+
+                    <div class="answer-controls">
+                        <button class="btn btn-secondary" onclick="skipQuestion()">
+                            <i class="fas fa-forward"></i> Skip
+                        </button>
+                        <button class="btn btn-primary" onclick="submitAnswer()">
+                            <i class="fas fa-paper-plane"></i> Submit Answer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feedback Panel -->
+                <div id="feedback-panel" class="feedback-panel hidden">
+                    <h4>AI Feedback</h4>
+                    <div class="feedback-content">
+                        <div class="feedback-item">
+                            <span class="feedback-label">Score:</span>
+                            <span id="answer-score"></span>
+                        </div>
+                        <div class="feedback-item">
+                            <span class="feedback-label">Strengths:</span>
+                            <p id="answer-strengths"></p>
+                        </div>
+                        <div class="feedback-item">
+                            <span class="feedback-label">Areas for Improvement:</span>
+                            <p id="answer-improvements"></p>
+                        </div>
+                        <button class="btn btn-primary" onclick="nextQuestion()">
+                            <i class="fas fa-arrow-right"></i> Next Question
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-screen" class="results-container hidden">
+                <h2>Interview Complete!</h2>
+                <div class="results-summary">
+                    <div class="result-card">
+                        <div class="result-value" id="final-score">0%</div>
+                        <div class="result-label">Overall Score</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-value" id="questions-answered">0</div>
+                        <div class="result-label">Questions Answered</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-value" id="avg-confidence">0%</div>
+                        <div class="result-label">Avg. Confidence</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-value" id="time-taken">0:00</div>
+                        <div class="result-label">Time Taken</div>
+                    </div>
+                </div>
+
+                <div class="detailed-results">
+                    <h3>Question-by-Question Analysis</h3>
+                    <div id="results-breakdown" class="results-breakdown"></div>
+                </div>
+
+                <div class="improvement-suggestions">
+                    <h3>Key Improvement Areas</h3>
+                    <div id="suggestions-list" class="suggestions-list"></div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn btn-primary" onclick="saveAndGoHome()">
+                        <i class="fas fa-save"></i> Save Report & Return
+                    </button>
+                    <button class="btn btn-secondary" onclick="startInterview()">
+                        <i class="fas fa-redo"></i> Start New Interview
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="section">
+            <div class="reports-container">
+                <h2>Performance Reports</h2>
+                
+                <div id="no-reports" class="no-reports">
+                    <i class="fas fa-folder-open"></i>
+                    <p>No reports yet. Complete an interview to see your performance data.</p>
+                </div>
+
+                <div id="reports-content" class="reports-content hidden">
+                    <div class="reports-stats">
+                        <div class="stat-card">
+                            <div class="stat-value" id="total-interviews">0</div>
+                            <div class="stat-label">Total Interviews</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="overall-avg-score">0%</div>
+                            <div class="stat-label">Average Score</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="improvement-trend">0%</div>
+                            <div class="stat-label">Improvement Trend</div>
+                        </div>
+                    </div>
+
+                    <div class="reports-chart">
+                        <h3>Score Progression</h3>
+                        <canvas id="progress-chart" height="200"></canvas>
+                    </div>
+
+                    <div class="reports-history">
+                        <h3>Interview History</h3>
+                        <div id="reports-list" class="reports-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="assets/js/questions.js"></script>
+    <script src="assets/js/analysis.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
